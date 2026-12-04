@@ -7,6 +7,7 @@ Roda no GitHub Actions (ver .github/workflows/alertas.yml).
 
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -67,7 +68,7 @@ PADRAO_ANUNCIO = re.compile(
 )
 # Trechos de caminho que indicam página de busca/listagem (não é anúncio)
 PADRAO_NAO_ANUNCIO = re.compile(
-    r"(busca|buscar|search|pagina=|page=|/mapa|favorit|selecionados|login|cadastr|contato|blog|"
+    r"(busca|buscar|search|/mapa|favorit|selecionados|login|cadastr|contato|blog|"
     r"quantidade-|ordem-|resultado-|valor-max|valor-min)",
     re.I,
 )
@@ -216,7 +217,7 @@ def salvar_estado(estado):
         json.dump(estado, f, ensure_ascii=False, indent=1)
 
 
-def enviar_telegram(texto):
+def enviar_telegram(texto, previa=True):
     if not TOKEN or not CHAT_ID:
         print("[sem token] " + texto)
         return
@@ -227,14 +228,14 @@ def enviar_telegram(texto):
                 "chat_id": CHAT_ID,
                 "text": texto,
                 "parse_mode": "HTML",
-                "disable_web_page_preview": "false",
+                "disable_web_page_preview": "false" if previa else "true",
             },
             timeout=20,
         )
         if r.status_code == 429:
             espera = r.json().get("parameters", {}).get("retry_after", 5)
             time.sleep(espera + 1)
-            return enviar_telegram(texto)
+            return enviar_telegram(texto, previa)
         if not r.ok:
             print("Erro Telegram:", r.text)
     except Exception as e:
@@ -274,22 +275,63 @@ def precisa_navegador(url):
 
 # ------------------------------------------------------------ baixar páginas
 
+SINAIS_BLOQUEIO = re.compile(
+    r"cf-chl|just a moment|challenge-platform|captcha|access denied|acesso negado|"
+    r"request blocked|px-block|attention required|are you a robot|perimeterx",
+    re.I,
+)
+_ultimo_acesso = {}
+
+
+def esperar_vez(url):
+    """Espera alguns segundos entre acessos ao mesmo site, para não parecer robô."""
+    dom = dominio_base(url)
+    falta = _ultimo_acesso.get(dom, 0) + random.uniform(3, 6) - time.time()
+    if falta > 0:
+        time.sleep(falta)
+    _ultimo_acesso[dom] = time.time()
+
+
+def parece_bloqueio(html):
+    return (not html) or len(html) < 3000 or bool(SINAIS_BLOQUEIO.search(html[:20000]))
+
+
 def baixar_simples(url):
-    try:
-        r = requests.get(url, headers=HEADERS, timeout=30)
-        if r.status_code >= 400:
-            print(f"  HTTP {r.status_code}")
-            return None
-        return r.text
-    except Exception as e:
-        print("  erro:", e)
-        return None
+    """Retorna (html ou None, motivo)."""
+    for tentativa in range(2):
+        esperar_vez(url)
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=30)
+            if r.status_code in (403, 429, 503) or (r.status_code < 400 and parece_bloqueio(r.text)):
+                print(f"  bloqueado (HTTP {r.status_code}), tentativa {tentativa + 1}")
+                time.sleep(8)
+                continue
+            if r.status_code >= 400:
+                print(f"  HTTP {r.status_code}")
+                return None, f"HTTP {r.status_code}"
+            return r.text, "ok"
+        except Exception as e:
+            print("  erro:", e)
+            time.sleep(5)
+    return None, "bloqueado"
 
 
 _navegador = {"pw": None, "browser": None}
 
 
 def baixar_navegador(url):
+    """Retorna (html ou None, motivo)."""
+    for tentativa in range(2):
+        esperar_vez(url)
+        html = _baixar_navegador(url)
+        if html and not parece_bloqueio(html):
+            return html, "ok"
+        print(f"  navegador sem conteúdo útil, tentativa {tentativa + 1}")
+        time.sleep(8)
+    return None, "bloqueado"
+
+
+def _baixar_navegador(url):
     try:
         if _navegador["browser"] is None:
             from playwright.sync_api import sync_playwright
@@ -340,7 +382,7 @@ def parece_anuncio(link, url_busca):
         return False
     if normalizar(link) == normalizar(url_busca):
         return False
-    if PADRAO_NAO_ANUNCIO.search(link):
+    if PADRAO_NAO_ANUNCIO.search(caminho):
         return False
     if not PADRAO_ANUNCIO.search(caminho):
         return False
@@ -472,44 +514,49 @@ def main():
     enviados = 0
     novos_total = []
     cadastradas = []  # (site, qtd) de buscas novas, enviadas num resumo só
+    novos_avisos, voltaram = [], []  # avisos de bloqueio, também num resumo só
+
+    # versão 2: zera os avisos antigos, que misturavam "sem anúncios" com "bloqueado"
+    if estado.get("versao") != 2:
+        estado["falhas"], estado["avisados"], estado["versao"] = {}, [], 2
 
     for url, filtros in buscas:
         site = nome_site(url)
         print(f"\n>> {site}: {url}")
-        anuncios, na_pagina = {}, 0
+        anuncios, na_pagina, carregou = {}, 0, False
         for pag in range(1, int(filtros.get("paginas", 1)) + 1):
             url_pag = url if pag == 1 else url + ("&" if "?" in url else "?") + f"pagina={pag}"
-            html = None
+            html, motivo = None, ""
             if not precisa_navegador(url_pag):
-                html = baixar_simples(url_pag)
+                html, motivo = baixar_simples(url_pag)
                 if html and extrair_anuncios(html, url_pag, filtros)[1] == 0:
-                    html = None  # página veio sem anúncios: tenta com navegador
+                    carregou = True  # a página abriu; tenta o navegador caso os anúncios venham por JavaScript
+                    html2, _ = baixar_navegador(url_pag)
+                    html = html2 or html
             if html is None:
-                html = baixar_navegador(url_pag)
+                html, motivo = baixar_navegador(url_pag)
             if not html:
                 break
+            carregou = True
             achados, n = extrair_anuncios(html, url_pag, filtros)
             if n == 0:
                 break
             anuncios.update(achados)
             na_pagina += n
-        print(f"  {na_pagina} anúncios na página, {len(anuncios)} passaram nos filtros")
+        print(f"  {na_pagina} anúncios na página, {len(anuncios)} passaram nos filtros"
+              + ("" if carregou else " (BLOQUEADO / não abriu)"))
 
-        # controle de falhas (site bloqueou ou mudou): nenhum anúncio na página
-        if na_pagina == 0:
+        # Página não abriu (bloqueio): conta falha. Página abriu sem anúncios: busca vazia, tudo bem.
+        if not carregou:
             estado["falhas"][url] = estado["falhas"].get(url, 0) + 1
             if estado["falhas"][url] >= AVISAR_APOS_FALHAS and url not in estado["avisados"]:
-                enviar_telegram(
-                    f"⚠️ A busca no <b>{esc(site)}</b> está voltando 0 anúncios há "
-                    f"{estado['falhas'][url]} execuções. O site pode ter bloqueado o robô ou mudado a página.\n{esc(url)}"
-                )
+                novos_avisos.append(site)
                 estado["avisados"].append(url)
             continue
-        if estado["falhas"].get(url):
-            if url in estado["avisados"]:
-                enviar_telegram(f"✅ A busca no <b>{esc(site)}</b> voltou a funcionar.")
-                estado["avisados"].remove(url)
-            estado["falhas"][url] = 0
+        if url in estado["avisados"]:
+            voltaram.append(site)
+            estado["avisados"].remove(url)
+        estado["falhas"][url] = 0
 
         primeira_vez = url not in estado["buscas_iniciadas"]
         novos = [(k, v) for k, v in anuncios.items() if k not in vistos]
@@ -533,14 +580,30 @@ def main():
         linhas = [f"• {esc(s)}: {b} busca(s), {q} anúncios atuais" for s, (b, q) in sorted(por_site.items())]
         enviar_telegram(
             "📋 <b>Buscas cadastradas</b>\n" + "\n".join(linhas) +
-            "\n\nEsses anúncios já existentes foram registrados. A partir de agora aviso só os novos."
+            "\n\nEsses anúncios já existentes foram registrados. A partir de agora aviso só os novos.",
+            previa=False,
         )
+
+    def contar(lista):
+        c = {}
+        for s_ in lista:
+            c[s_] = c.get(s_, 0) + 1
+        return "\n".join(f"• {esc(s_)}: {n} busca(s)" for s_, n in sorted(c.items()))
+
+    if novos_avisos:
+        enviar_telegram(
+            "⚠️ <b>Sites que estão bloqueando o robô</b> (" + str(AVISAR_APOS_FALHAS) + " rodadas seguidas sem abrir):\n"
+            + contar(novos_avisos) + "\n\nAs outras buscas seguem normais. Aviso de novo só se esses voltarem.",
+            previa=False,
+        )
+    if voltaram:
+        enviar_telegram("✅ <b>Voltaram a funcionar:</b>\n" + contar(voltaram), previa=False)
 
     for site, info in novos_total[:MAX_MENSAGENS]:
         enviar_telegram(montar_mensagem(site, info))
         enviados += 1
     if len(novos_total) > MAX_MENSAGENS:
-        enviar_telegram(f"… e mais {len(novos_total) - MAX_MENSAGENS} anúncios novos nesta rodada.")
+        enviar_telegram(f"… e mais {len(novos_total) - MAX_MENSAGENS} anúncios novos nesta rodada.", previa=False)
 
     fechar_navegador()
     salvar_estado(estado)

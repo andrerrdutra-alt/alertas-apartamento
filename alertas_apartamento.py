@@ -42,8 +42,9 @@ IGNORAR_VENDA = True
 # Máximo de mensagens por execução (evita enxurrada)
 MAX_MENSAGENS = 30
 
-# Depois de quantas execuções seguidas com 0 anúncios o bot avisa que o site pode ter travado
-AVISAR_APOS_FALHAS = 4
+# Avisa que um site está bloqueando só se NENHUMA busca dele abrir por este número de horas.
+# (O VivaReal bloqueia e libera o tempo todo; com isso o aviso não fica piscando.)
+AVISAR_APOS_HORAS = 12
 
 # ======================================================================
 
@@ -216,10 +217,13 @@ def carregar_estado():
                 dados.setdefault("buscas_iniciadas", [])
                 dados.setdefault("falhas", {})
                 dados.setdefault("avisados", [])
+                dados.setdefault("ultimo_ok_site", {})
+                dados.setdefault("sites_avisados", [])
                 return dados
         except Exception:
             pass
-    return {"vistos": [], "buscas_iniciadas": [], "falhas": {}, "avisados": []}
+    return {"vistos": [], "buscas_iniciadas": [], "falhas": {}, "avisados": [],
+            "ultimo_ok_site": {}, "sites_avisados": []}
 
 
 def salvar_estado(estado):
@@ -327,7 +331,7 @@ def baixar_simples(url):
     return None, "bloqueado"
 
 
-_navegador = {"pw": None, "browser": None}
+_navegador = {"pw": None, "browser": None, "contextos": {}}
 
 
 def baixar_navegador(url):
@@ -337,8 +341,10 @@ def baixar_navegador(url):
         html = _baixar_navegador(url)
         if html and not parece_bloqueio(html):
             return html, "ok"
-        print(f"  navegador sem conteúdo útil, tentativa {tentativa + 1}")
-        time.sleep(8)
+        titulo = re.search(r"<title[^>]*>(.*?)</title>", html or "", re.I | re.S)
+        print(f"  navegador sem conteúdo útil, tentativa {tentativa + 1} "
+              f"({len(html or '')} caracteres, título: {(titulo.group(1).strip()[:60] if titulo else '-')})")
+        time.sleep(random.uniform(10, 20))
     return None, "bloqueado"
 
 
@@ -350,12 +356,29 @@ def _baixar_navegador(url):
             _navegador["browser"] = _navegador["pw"].chromium.launch(
                 headless=True, args=["--disable-blink-features=AutomationControlled"]
             )
-        ctx = _navegador["browser"].new_context(
-            user_agent=HEADERS["User-Agent"],
-            locale="pt-BR",
-            viewport={"width": 1366, "height": 900},
-        )
-        ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined})")
+        # Um navegador "aberto" por site durante a rodada inteira: guarda os cookies,
+        # como uma pessoa navegando, em vez de chegar sempre como visitante novo.
+        dom = dominio_base(url)
+        ctx = _navegador["contextos"].get(dom)
+        if ctx is None:
+            ctx = _navegador["browser"].new_context(
+                user_agent=HEADERS["User-Agent"],
+                locale="pt-BR",
+                timezone_id="America/Sao_Paulo",
+                viewport={"width": 1366, "height": 900},
+            )
+            ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined})")
+            _navegador["contextos"][dom] = ctx
+            # passa primeiro pela página inicial, como alguém que entra no site
+            try:
+                inicio = ctx.new_page()
+                inicio.goto(f"https://www.{dom}/", wait_until="domcontentloaded", timeout=45000)
+                inicio.wait_for_timeout(random.randint(3000, 6000))
+                inicio.mouse.wheel(0, 1200)
+                inicio.wait_for_timeout(1500)
+                inicio.close()
+            except Exception as e:
+                print("  erro ao abrir a página inicial:", e)
         pagina = ctx.new_page()
         pagina.goto(url, wait_until="domcontentloaded", timeout=60000)
         try:
@@ -367,7 +390,7 @@ def _baixar_navegador(url):
             pagina.mouse.wheel(0, 2500)
             pagina.wait_for_timeout(1200)
         html = pagina.content()
-        ctx.close()
+        pagina.close()
         return html
     except Exception as e:
         print("  erro navegador:", e)
@@ -376,8 +399,12 @@ def _baixar_navegador(url):
 
 def fechar_navegador():
     try:
+        for ctx in _navegador["contextos"].values():
+            ctx.close()
+        _navegador["contextos"] = {}
         if _navegador["browser"]:
             _navegador["browser"].close()
+            _navegador["browser"] = None
         if _navegador["pw"]:
             _navegador["pw"].stop()
     except Exception:
@@ -525,11 +552,15 @@ def main():
     enviados = 0
     novos_total = []
     cadastradas = []  # (site, qtd) de buscas novas, enviadas num resumo só
-    novos_avisos, voltaram = [], []  # avisos de bloqueio, também num resumo só
+    agora = time.time()
+    abriu_site = {}  # site -> abriu alguma busca nesta rodada?
 
-    # versão 2: zera os avisos antigos, que misturavam "sem anúncios" com "bloqueado"
-    if estado.get("versao") != 2:
-        estado["falhas"], estado["avisados"], estado["versao"] = {}, [], 2
+    # versão 3: aviso de bloqueio passa a ser por site e por tempo (não por busca).
+    # Sites que já estavam avisados continuam avisados (sem mandar mensagem de novo).
+    if estado.get("versao") != 3:
+        estado["sites_avisados"] = sorted({nome_site(u) for u in estado.get("avisados", [])})
+        estado["avisados"], estado["versao"] = [], 3
+        estado["ultimo_ok_site"] = {}
 
     for url, filtros in buscas:
         site = nome_site(url)
@@ -558,16 +589,13 @@ def main():
               + ("" if carregou else " (BLOQUEADO / não abriu)"))
 
         # Página não abriu (bloqueio): conta falha. Página abriu sem anúncios: busca vazia, tudo bem.
+        estado["ultimo_ok_site"].setdefault(site, agora)
+        abriu_site[site] = abriu_site.get(site, False) or carregou
         if not carregou:
             estado["falhas"][url] = estado["falhas"].get(url, 0) + 1
-            if estado["falhas"][url] >= AVISAR_APOS_FALHAS and url not in estado["avisados"]:
-                novos_avisos.append(site)
-                estado["avisados"].append(url)
             continue
-        if url in estado["avisados"]:
-            voltaram.append(site)
-            estado["avisados"].remove(url)
         estado["falhas"][url] = 0
+        estado["ultimo_ok_site"][site] = agora
 
         primeira_vez = url not in estado["buscas_iniciadas"]
         novos = [(k, v) for k, v in anuncios.items() if k not in vistos]
@@ -595,20 +623,27 @@ def main():
             previa=False,
         )
 
-    def contar(lista):
-        c = {}
-        for s_ in lista:
-            c[s_] = c.get(s_, 0) + 1
-        return "\n".join(f"• {esc(s_)}: {n} busca(s)" for s_, n in sorted(c.items()))
+    # Aviso por site: só se nenhuma busca do site abriu nas últimas AVISAR_APOS_HORAS horas
+    novos_avisos, voltaram = [], []
+    for site, abriu in sorted(abriu_site.items()):
+        if abriu and site in estado["sites_avisados"]:
+            voltaram.append(site)
+            estado["sites_avisados"].remove(site)
+        elif not abriu and site not in estado["sites_avisados"] \
+                and agora - estado["ultimo_ok_site"].get(site, agora) >= AVISAR_APOS_HORAS * 3600:
+            novos_avisos.append(site)
+            estado["sites_avisados"].append(site)
 
     if novos_avisos:
         enviar_telegram(
-            "⚠️ <b>Sites que estão bloqueando o robô</b> (" + str(AVISAR_APOS_FALHAS) + " rodadas seguidas sem abrir):\n"
-            + contar(novos_avisos) + "\n\nAs outras buscas seguem normais. Aviso de novo só se esses voltarem.",
+            f"⚠️ <b>Sites bloqueando o robô</b> (nenhuma busca abriu nas últimas {AVISAR_APOS_HORAS} h):\n"
+            + "\n".join(f"• {esc(s_)}" for s_ in novos_avisos)
+            + "\n\nAs outras buscas seguem normais. Aviso de novo só se esses voltarem.",
             previa=False,
         )
     if voltaram:
-        enviar_telegram("✅ <b>Voltaram a funcionar:</b>\n" + contar(voltaram), previa=False)
+        enviar_telegram("✅ <b>Voltaram a funcionar:</b>\n" + "\n".join(f"• {esc(s_)}" for s_ in voltaram),
+                        previa=False)
 
     for site, info in novos_total[:MAX_MENSAGENS]:
         enviar_telegram(montar_mensagem(site, info))

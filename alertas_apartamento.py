@@ -307,8 +307,25 @@ def esperar_vez(url):
     _ultimo_acesso[dom] = time.time()
 
 
+TITULO_BLOQUEIO = re.compile(
+    r"attention required|just a moment|um momento|access denied|acesso negado|"
+    r"request blocked|are you a robot|captcha|blocked",
+    re.I,
+)
+
+
 def parece_bloqueio(html):
-    return (not html) or len(html) < 3000 or bool(SINAIS_BLOQUEIO.search(html[:20000]))
+    """Bloqueio = página vazia/minúscula, título de tela de bloqueio, ou página pequena com
+    sinais de bloqueio. Página grande com título normal NÃO é bloqueio, mesmo que o código
+    traga scripts do Cloudflare ou de captcha (o VivaReal traz isso nas páginas normais)."""
+    if not html or len(html) < 3000:
+        return True
+    titulo = re.search(r"<title[^>]*>(.*?)</title>", html[:50000], re.I | re.S)
+    if titulo and TITULO_BLOQUEIO.search(titulo.group(1)):
+        return True
+    if len(html) > 100000:
+        return False
+    return bool(SINAIS_BLOQUEIO.search(html[:20000]))
 
 
 def baixar_simples(url):

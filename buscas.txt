@@ -63,25 +63,14 @@ https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/vila
 https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/perdizes  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=3
 
 # ---------- QuintoAndar (uma página por bairro e tipo; filtros no bot)
-https://www.quintoandar.com.br/alugar/imovel/vila-romana-sao-paulo-sp-brasil/apartamento  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/vila-romana-sao-paulo-sp-brasil/casacondominio  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/vila-ipojuca-sao-paulo-sp-brasil/apartamento  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/vila-ipojuca-sao-paulo-sp-brasil/casacondominio  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/alto-da-lapa-sao-paulo-sp-brasil/apartamento  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/alto-da-lapa-sao-paulo-sp-brasil/casacondominio  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/city-lapa-sao-paulo-sp-brasil/apartamento  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/city-lapa-sao-paulo-sp-brasil/casacondominio  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/sumarezinho-sao-paulo-sp-brasil/apartamento  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/sumarezinho-sao-paulo-sp-brasil/casacondominio  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/sumare-sao-paulo-sp-brasil/apartamento  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/sumare-sao-paulo-sp-brasil/casacondominio  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/vila-madalena-sao-paulo-sp-brasil/apartamento  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/vila-madalena-sao-paulo-sp-brasil/casacondominio  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/jardim-das-bandeiras-sao-paulo-sp-brasil/apartamento  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/jardim-das-bandeiras-sao-paulo-sp-brasil/casacondominio  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/pompeia-sao-paulo-sp-brasil/apartamento  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/pompeia-sao-paulo-sp-brasil/casacondominio  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/vila-pompeia-sao-paulo-sp-brasil/apartamento  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/vila-pompeia-sao-paulo-sp-brasil/casacondominio  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/perdizes-sao-paulo-sp-brasil/apartamento  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
-https://www.quintoandar.com.br/alugar/imovel/perdizes-sao-paulo-sp-brasil/casacondominio  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
+https://www.quintoandar.com.br/alugar/imovel/vila-romana-sao-paulo-sp-brasil/de-500-a-4500-reais/apartamento/casacondominio/2-quartos/1-2-3-vagas/de-70-a-1000-m2  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
+https://www.quintoandar.com.br/alugar/imovel/vila-ipojuca-sao-paulo-sp-brasil/de-500-a-4500-reais/apartamento/casacondominio/2-quartos/1-2-3-vagas/de-70-a-1000-m2  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
+https://www.quintoandar.com.br/alugar/imovel/alto-da-lapa-sao-paulo-sp-brasil/de-500-a-4500-reais/apartamento/casacondominio/2-quartos/1-2-3-vagas/de-70-a-1000-m2  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
+https://www.quintoandar.com.br/alugar/imovel/city-lapa-sao-paulo-sp-brasil/de-500-a-4500-reais/apartamento/casacondominio/2-quartos/1-2-3-vagas/de-70-a-1000-m2  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
+https://www.quintoandar.com.br/alugar/imovel/sumarezinho-sao-paulo-sp-brasil/de-500-a-4500-reais/apartamento/casacondominio/2-quartos/1-2-3-vagas/de-70-a-1000-m2  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
+https://www.quintoandar.com.br/alugar/imovel/sumare-sao-paulo-sp-brasil/de-500-a-4500-reais/apartamento/casacondominio/2-quartos/1-2-3-vagas/de-70-a-1000-m2  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
+https://www.quintoandar.com.br/alugar/imovel/vila-madalena-sao-paulo-sp-brasil/de-500-a-4500-reais/apartamento/casacondominio/2-quartos/1-2-3-vagas/de-70-a-1000-m2  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
+https://www.quintoandar.com.br/alugar/imovel/jardim-das-bandeiras-sao-paulo-sp-brasil/de-500-a-4500-reais/apartamento/casacondominio/2-quartos/1-2-3-vagas/de-70-a-1000-m2  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
+https://www.quintoandar.com.br/alugar/imovel/pompeia-sao-paulo-sp-brasil/de-500-a-4500-reais/apartamento/casacondominio/2-quartos/1-2-3-vagas/de-70-a-1000-m2  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
+https://www.quintoandar.com.br/alugar/imovel/vila-pompeia-sao-paulo-sp-brasil/de-500-a-4500-reais/apartamento/casacondominio/2-quartos/1-2-3-vagas/de-70-a-1000-m2  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
+https://www.quintoandar.com.br/alugar/imovel/perdizes-sao-paulo-sp-brasil/de-500-a-4500-reais/apartamento/casacondominio/2-quartos/1-2-3-vagas/de-70-a-1000-m2  |  total_max=4500  |  quartos_min=2  |  vagas_min=1

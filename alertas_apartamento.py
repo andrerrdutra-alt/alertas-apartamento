@@ -91,7 +91,14 @@ def tem_preco_de_venda(card):
     return any(v >= 100000 for v in valores_card(card))
 
 
+# Formato do QuintoAndar: "R$ 2.700 aluguel R$ 4.304 total"
+PADRAO_ALUGUEL_TOTAL = re.compile(r"(R\$\s?[\d\.]+)\s*aluguel\s*(R\$\s?[\d\.]+)\s*total", re.I)
+
+
 def aluguel_do_anuncio(card):
+    m = PADRAO_ALUGUEL_TOTAL.search(card)
+    if m:
+        return reais(m.group(1))
     m = re.search(r"(?:aluguel|loca[çc][ãa]o)\D{0,12}(R\$\s?[\d\.]+)", card, re.I)
     if m:
         return reais(m.group(1))
@@ -100,6 +107,9 @@ def aluguel_do_anuncio(card):
 
 
 def total_do_anuncio(card):
+    m = PADRAO_ALUGUEL_TOTAL.search(card)
+    if m:
+        return reais(m.group(2))
     m = re.search(r"total\D{0,12}(R\$\s?[\d\.]+)", card, re.I)
     if m:
         return reais(m.group(1))

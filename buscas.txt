@@ -4,6 +4,7 @@
 # Filtros opcionais (para sites cujo link não filtra tudo):
 #   aluguel_max=3500   total_max=4500   quartos_min=2   vagas_min=1   area_min=70
 #   link_contem=apartamento (só links com essa palavra)   paginas=3 (lê também as páginas 2 e 3)
+#   pagina_param=page (quando o site usa ?page=2 em vez de ?pagina=2)
 # Metragem mínima de 70 m² e descarte de imóveis com preço de venda valem para TODOS
 # (configurados no topo do alertas_apartamento.py).
 # Para desativar uma linha, coloque # no começo.
@@ -21,9 +22,9 @@ https://www.vivareal.com.br/aluguel/sp/sao-paulo/zona-oeste/pompeia/apartamento_
 https://www.vivareal.com.br/aluguel/sp/sao-paulo/zona-oeste/perdizes/apartamento_residencial/2-quartos/?onde=%2CS%C3%A3o+Paulo%2CS%C3%A3o+Paulo%2CZona+Oeste%2CPerdizes%2C%2C%2Cneighborhood%2CBR%3ESao+Paulo%3ENULL%3ESao+Paulo%3EZona+Oeste%3EPerdizes%2C-23.537335%2C-46.671543%2C&tipos=apartamento_residencial&quartos=2%2C3%2C4&vagas=1%2C2%2C3%2C4&precoTotal=true&precoMaximo=4500&areaMinima=70  |  total_max=4500  |  quartos_min=2  |  vagas_min=1
 
 # ---------- Imobiliárias com filtros completos no link
-https://www.zimoveis.com.br/buscar-imoveis?locacao=1&bairros=alto-da-lapa+alto-de-pinheiros+perdizes+pinheiros+pompeia+vila-madalena+vila-romana+sumare+vila-ipojuca&tipos=apartamento.padrao+casa.casa-de-vila+casa.condominio-fechado&pacoteMax=4%20500&areaMinima=70&quartos=2&vagas=1
+# BLOQUEIA O ROBÔ (dez/2026): https://www.zimoveis.com.br/buscar-imoveis?locacao=1&bairros=alto-da-lapa+alto-de-pinheiros+perdizes+pinheiros+pompeia+vila-madalena+vila-romana+sumare+vila-ipojuca&tipos=apartamento.padrao+casa.casa-de-vila+casa.condominio-fechado&pacoteMax=4%20500&areaMinima=70&quartos=2&vagas=1
 https://ramamartins.com.br/alugar/sp/sao-paulo/sumarezinho_pinheiros_vila-romana/apartamento/dormitorios-2/vagas-1/valor-max_4500/area-70_1000/ordem-valor/resultado-crescente/quantidade-48/
-https://www.imovelweb.com.br/apartamentos-aluguel-vila-romana-sao-paulo-vila-ipojuca-alto-da-lapa-pompeia-sao-paulo-perdizes-sao-paulo-vila-madalena-sao-paulo-sumare-sao-paulo-sumarezinho-jardim-das-bandeiras-2-quartos-mais-de-1-vaga-mais-70-m2-menos-4500-reales-ordem-publicado-maior.html
+# BLOQUEIA O ROBÔ (dez/2026): https://www.imovelweb.com.br/apartamentos-aluguel-vila-romana-sao-paulo-vila-ipojuca-alto-da-lapa-pompeia-sao-paulo-perdizes-sao-paulo-vila-madalena-sao-paulo-sumare-sao-paulo-sumarezinho-jardim-das-bandeiras-2-quartos-mais-de-1-vaga-mais-70-m2-menos-4500-reales-ordem-publicado-maior.html
 https://www.selecaoimoveis.com.br/imoveis/para-alugar/apartamento/sao-paulo/alto-da-lapa+perdizes+pompeia+sumarezinho+sumare+vila-ipojuca+vila-madalena+vila-pompeia+vila-romana?quartos=2+&vagas=1+&area=70+&preco-de-locacao=0~3500
 https://www.imperiorealimoveis.com.br/imoveis/para-alugar/apartamento/sao-paulo/alto-da-lapa+perdizes+pompeia+vila-ipojuca+vila-madalena+vila-romana?quartos=2+&vagas=1+&area=70~150&preco-de-locacao=2000~3500
 https://imobiliariaidealimoveis.com.br/imoveis?dealType=RENT&propertyType=APARTMENT&city=S%C3%A3o+Paulo&neighborhood=Alto+da+Lapa%2CAlto+de+Pinheiros%2CVila+Ipojuca%2CVila+Madalena%2CVila+Romana&maxPrice=3500&minArea=70
@@ -31,36 +32,36 @@ https://shprime.com.br/imoveis?bairro=VILA+ROMANA&bairro=VILA+IPOJUCA&bairro=Alt
 
 # ---------- Sem filtro de metragem no link (bot confere 70 m² e descarta quem também está à venda)
 https://www.samuelcarvalho.com.br/aluguel/apartamento--apartamento/sao-paulo/alta-da-lapa--alto-da-lapa--alto-de-pinheiros--perdizes--sumare--sumarezinho--vila-madalena--vila-pompeia--vila-romana/0-quartos/0-suite-ou-mais/0-vaga/0-banheiro-ou-mais/todos-os-condominios?valorminimo=0&valormaximo=3.500,00&pagina=1  |  quartos_min=2  |  vagas_min=1
-https://www.gki.com.br/apartamentos/locacao/sp/sao-paulo/alto-da-lapa+city-lapa+perdizes+pompeia+sumare+vila-madalena+vila-romana?max_value=3500&min_area=50&min_bedroom=2&min_garage=1
+# BLOQUEIA O ROBÔ (dez/2026): https://www.gki.com.br/apartamentos/locacao/sp/sao-paulo/alto-da-lapa+city-lapa+perdizes+pompeia+sumare+vila-madalena+vila-romana?max_value=3500&min_area=50&min_bedroom=2&min_garage=1
 https://www.imper.com.br/apartamentos/locacao/SP/sao-paulo/alto-da-lapa+perdizes+sumare+sumarezinho+vila-pompeia+vila-madalena+vila-romana?valormaximo=4000&dormitoriosminimo=2&vagasminimo=1&areatotalminimo=50
-https://www.jaime.com.br/apartamentos/locacao/sp/sao-paulo/alto-da-lapa+alto-de-pinheiros+city-lapa+jardim-das-bandeiras+perdizes+pompeia+sumare+vila-madalena/  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1
-https://www.arcoverdeadm.com.br/imoveis/para-alugar/apartamento/sao-paulo/alto-da-lapa+perdizes+pinheiros+pompeia+sumarezinho+sumare+vila-ipojuca+vila-madalena+vila-pompeia+vila-romana?quartos=2+&vagas=1+&area=70+&preco-de-locacao=0~3500
+# BLOQUEIA O ROBÔ (dez/2026): https://www.jaime.com.br/apartamentos/locacao/sp/sao-paulo/alto-da-lapa+alto-de-pinheiros+city-lapa+jardim-das-bandeiras+perdizes+pompeia+sumare+vila-madalena/  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1
+# BLOQUEIA O ROBÔ (dez/2026): https://www.arcoverdeadm.com.br/imoveis/para-alugar/apartamento/sao-paulo/alto-da-lapa+perdizes+pinheiros+pompeia+sumarezinho+sumare+vila-ipojuca+vila-madalena+vila-pompeia+vila-romana?quartos=2+&vagas=1+&area=70+&preco-de-locacao=0~3500
 
 # ---------- Leardi (o link não guarda filtros: uma linha por bairro, filtros no bot)
-https://www.leardi.com.br/locacao/sp/sao-paulo/vila-romana/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1
-https://www.leardi.com.br/locacao/sp/sao-paulo/vila-ipojuca/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1
-https://www.leardi.com.br/locacao/sp/sao-paulo/alto-da-lapa/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1
-https://www.leardi.com.br/locacao/sp/sao-paulo/city-lapa/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1
-https://www.leardi.com.br/locacao/sp/sao-paulo/sumarezinho/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1
-https://www.leardi.com.br/locacao/sp/sao-paulo/sumare/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1
-https://www.leardi.com.br/locacao/sp/sao-paulo/vila-madalena/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1
-https://www.leardi.com.br/locacao/sp/sao-paulo/jardim-das-bandeiras/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1
-https://www.leardi.com.br/locacao/sp/sao-paulo/pompeia/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1
-https://www.leardi.com.br/locacao/sp/sao-paulo/vila-pompeia/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1
-https://www.leardi.com.br/locacao/sp/sao-paulo/perdizes/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1
+https://www.leardi.com.br/locacao/sp/sao-paulo/vila-romana/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=5  |  pagina_param=page
+https://www.leardi.com.br/locacao/sp/sao-paulo/vila-ipojuca/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=5  |  pagina_param=page
+https://www.leardi.com.br/locacao/sp/sao-paulo/alto-da-lapa/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=5  |  pagina_param=page
+https://www.leardi.com.br/locacao/sp/sao-paulo/city-lapa/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=5  |  pagina_param=page
+https://www.leardi.com.br/locacao/sp/sao-paulo/sumarezinho/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=5  |  pagina_param=page
+https://www.leardi.com.br/locacao/sp/sao-paulo/sumare/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=5  |  pagina_param=page
+https://www.leardi.com.br/locacao/sp/sao-paulo/vila-madalena/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=5  |  pagina_param=page
+https://www.leardi.com.br/locacao/sp/sao-paulo/jardim-das-bandeiras/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=5  |  pagina_param=page
+https://www.leardi.com.br/locacao/sp/sao-paulo/pompeia/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=5  |  pagina_param=page
+https://www.leardi.com.br/locacao/sp/sao-paulo/vila-pompeia/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=5  |  pagina_param=page
+https://www.leardi.com.br/locacao/sp/sao-paulo/perdizes/apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=5  |  pagina_param=page
 
 # ---------- Shopping House (busca de aluguel por bairro; filtros no bot; lê 3 páginas de cada)
-https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/vila-romana  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=3
-https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/vila-ipojuca  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=3
-https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/alto-da-lapa  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=3
-https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/city-lapa  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=3
-https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/sumarezinho  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=3
-https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/sumare  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=3
-https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/vila-madalena  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=3
-https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/jardim-das-bandeiras  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=3
-https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/pompeia  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=3
-https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/vila-pompeia  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=3
-https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/perdizes  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=3
+https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/vila-romana  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=6
+https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/vila-ipojuca  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=6
+https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/alto-da-lapa  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=6
+https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/city-lapa  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=6
+https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/sumarezinho  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=6
+https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/sumare  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=6
+https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/vila-madalena  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=6
+https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/jardim-das-bandeiras  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=6
+https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/pompeia  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=6
+https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/vila-pompeia  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=6
+https://shoppinghouseimoveis.com.br/buscar/imoveis-para-alugar/sp-sao-paulo/perdizes  |  link_contem=apartamento  |  aluguel_max=3500  |  quartos_min=2  |  vagas_min=1  |  paginas=6
 
 # ---------- QuintoAndar (uma página por bairro e tipo; filtros no bot)
 https://www.quintoandar.com.br/alugar/imovel/vila-romana-sao-paulo-sp-brasil/de-500-a-4500-reais/apartamento/casacondominio/2-quartos/1-2-3-vagas/de-70-a-1000-m2  |  total_max=4500  |  quartos_min=2  |  vagas_min=1

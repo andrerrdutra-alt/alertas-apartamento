@@ -168,7 +168,8 @@ def area_do_anuncio(card, link):
 def ler_buscas():
     """Cada linha: URL  |  filtro=valor  |  filtro=valor ...
     Filtros aceitos: aluguel_max, total_max, quartos_min, vagas_min, area_min,
-    link_contem (ex.: apartamento) e paginas (ex.: 3 -> lê também ?pagina=2 e ?pagina=3)"""
+    link_contem (ex.: apartamento), paginas (ex.: 3 -> lê também ?pagina=2 e ?pagina=3)
+    e pagina_param (nome do parâmetro de página no site, ex.: page; padrão: pagina)"""
     if not os.path.exists(ARQ_BUSCAS):
         return []
     buscas, ja = [], set()
@@ -183,7 +184,7 @@ def ler_buscas():
                 if "=" in item:
                     k, v = item.split("=", 1)
                     k, v = k.strip().lower(), v.strip()
-                    if k == "link_contem":
+                    if k in ("link_contem", "pagina_param"):
                         filtros[k] = v.lower()
                         continue
                     try:
@@ -525,7 +526,7 @@ def main():
         print(f"\n>> {site}: {url}")
         anuncios, na_pagina, carregou = {}, 0, False
         for pag in range(1, int(filtros.get("paginas", 1)) + 1):
-            url_pag = url if pag == 1 else url + ("&" if "?" in url else "?") + f"pagina={pag}"
+            url_pag = url if pag == 1 else url + ("&" if "?" in url else "?") + f"{filtros.get('pagina_param', 'pagina')}={pag}"
             html, motivo = None, ""
             if not precisa_navegador(url_pag):
                 html, motivo = baixar_simples(url_pag)

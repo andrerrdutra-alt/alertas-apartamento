@@ -331,7 +331,7 @@ def baixar_simples(url):
     return None, "bloqueado"
 
 
-_navegador = {"pw": None, "browser": None, "contextos": {}}
+_navegador = {"pw": None, "browser": None}
 
 
 def baixar_navegador(url):
@@ -344,7 +344,7 @@ def baixar_navegador(url):
         titulo = re.search(r"<title[^>]*>(.*?)</title>", html or "", re.I | re.S)
         print(f"  navegador sem conteúdo útil, tentativa {tentativa + 1} "
               f"({len(html or '')} caracteres, título: {(titulo.group(1).strip()[:60] if titulo else '-')})")
-        time.sleep(random.uniform(10, 20))
+        time.sleep(8)
     return None, "bloqueado"
 
 
@@ -356,29 +356,14 @@ def _baixar_navegador(url):
             _navegador["browser"] = _navegador["pw"].chromium.launch(
                 headless=True, args=["--disable-blink-features=AutomationControlled"]
             )
-        # Um navegador "aberto" por site durante a rodada inteira: guarda os cookies,
-        # como uma pessoa navegando, em vez de chegar sempre como visitante novo.
-        dom = dominio_base(url)
-        ctx = _navegador["contextos"].get(dom)
-        if ctx is None:
-            ctx = _navegador["browser"].new_context(
-                user_agent=HEADERS["User-Agent"],
-                locale="pt-BR",
-                timezone_id="America/Sao_Paulo",
-                viewport={"width": 1366, "height": 900},
-            )
-            ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined})")
-            _navegador["contextos"][dom] = ctx
-            # passa primeiro pela página inicial, como alguém que entra no site
-            try:
-                inicio = ctx.new_page()
-                inicio.goto(f"https://www.{dom}/", wait_until="domcontentloaded", timeout=45000)
-                inicio.wait_for_timeout(random.randint(3000, 6000))
-                inicio.mouse.wheel(0, 1200)
-                inicio.wait_for_timeout(1500)
-                inicio.close()
-            except Exception as e:
-                print("  erro ao abrir a página inicial:", e)
+        # Cada página abre num navegador "limpo" (visitante novo). Guardar cookies entre
+        # as buscas fez o Cloudflare do VivaReal bloquear todas as buscas da rodada.
+        ctx = _navegador["browser"].new_context(
+            user_agent=HEADERS["User-Agent"],
+            locale="pt-BR",
+            viewport={"width": 1366, "height": 900},
+        )
+        ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined})")
         pagina = ctx.new_page()
         pagina.goto(url, wait_until="domcontentloaded", timeout=60000)
         try:
@@ -390,7 +375,7 @@ def _baixar_navegador(url):
             pagina.mouse.wheel(0, 2500)
             pagina.wait_for_timeout(1200)
         html = pagina.content()
-        pagina.close()
+        ctx.close()
         return html
     except Exception as e:
         print("  erro navegador:", e)
@@ -399,9 +384,6 @@ def _baixar_navegador(url):
 
 def fechar_navegador():
     try:
-        for ctx in _navegador["contextos"].values():
-            ctx.close()
-        _navegador["contextos"] = {}
         if _navegador["browser"]:
             _navegador["browser"].close()
             _navegador["browser"] = None

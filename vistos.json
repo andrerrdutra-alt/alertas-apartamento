@@ -228,7 +228,8 @@
   "https://vivareal.com.br/imovel/apartamento-2-quartos-perdizes-zona-oeste-sao-paulo-com-garagem-80m2-aluguel-RS3000-id-2925522107",
   "https://quintoandar.com.br/imovel/892880257/alugar/apartamento-2-quartos-santa-cecilia-sao-paulo",
   "https://vivareal.com.br/imovel/apartamento-2-quartos-vila-romana-zona-oeste-sao-paulo-90m2-aluguel-RS3000-id-2879599201",
-  "https://vivareal.com.br/imovel/apartamento-3-quartos-perdizes-zona-oeste-sao-paulo-com-garagem-93m2-aluguel-RS2000-id-2926289947"
+  "https://vivareal.com.br/imovel/apartamento-3-quartos-perdizes-zona-oeste-sao-paulo-com-garagem-93m2-aluguel-RS2000-id-2926289947",
+  "https://vivareal.com.br/imovel/apartamento-2-quartos-perdizes-zona-oeste-sao-paulo-com-garagem-70m2-aluguel-RS3200-id-2903655700"
  ],
  "buscas_iniciadas": [
   "https://www.vivareal.com.br/aluguel/sp/sao-paulo/zona-oeste/vila-madalena/apartamento_residencial/2-quartos/?onde=%2CS%C3%A3o+Paulo%2CS%C3%A3o+Paulo%2CZona+Oeste%2CVila+Madalena%2C%2C%2Cneighborhood%2CBR%3ESao+Paulo%3ENULL%3ESao+Paulo%3EZona+Oeste%3EVila+Madalena%2C-23.563579%2C-46.691607%2C&tipos=apartamento_residencial&quartos=2%2C3%2C4&vagas=1%2C2%2C3%2C4&precoTotal=true&precoMaximo=4500&areaMinima=70",
@@ -284,7 +285,7 @@
   "https://www.quintoandar.com.br/alugar/imovel/perdizes-sao-paulo-sp-brasil/de-500-a-4500-reais/apartamento/casacondominio/2-quartos/1-2-3-vagas/de-70-a-1000-m2"
  ],
  "falhas": {
-  "https://www.vivareal.com.br/aluguel/sp/sao-paulo/zona-oeste/vila-romana/apartamento_residencial/2-quartos/?onde=%2CS%C3%A3o+Paulo%2CS%C3%A3o+Paulo%2CZona+Oeste%2CVila+Romana%2C%2C%2Cneighborhood%2CBR%3ESao+Paulo%3ENULL%3ESao+Paulo%3EZona+Oeste%3EVila+Romana%2C-23.52919%2C-46.697924%2C&tipos=apartamento_residencial&quartos=2%2C3%2C4&vagas=1%2C2%2C3%2C4&precoTotal=true&precoMaximo=4500&areaMinima=70": 0,
+  "https://www.vivareal.com.br/aluguel/sp/sao-paulo/zona-oeste/vila-romana/apartamento_residencial/2-quartos/?onde=%2CS%C3%A3o+Paulo%2CS%C3%A3o+Paulo%2CZona+Oeste%2CVila+Romana%2C%2C%2Cneighborhood%2CBR%3ESao+Paulo%3ENULL%3ESao+Paulo%3EZona+Oeste%3EVila+Romana%2C-23.52919%2C-46.697924%2C&tipos=apartamento_residencial&quartos=2%2C3%2C4&vagas=1%2C2%2C3%2C4&precoTotal=true&precoMaximo=4500&areaMinima=70": 1,
   "https://www.vivareal.com.br/aluguel/sp/sao-paulo/zona-oeste/vila-ipojuca/apartamento_residencial/2-quartos/?onde=%2CS%C3%A3o+Paulo%2CS%C3%A3o+Paulo%2CZona+Oeste%2CVila+Ipojuca%2C%2C%2Cneighborhood%2CBR%3ESao+Paulo%3ENULL%3ESao+Paulo%3EZona+Oeste%3EVila+Ipojuca%2C-23.533414%2C-46.705553%2C&tipos=apartamento_residencial&quartos=2%2C3%2C4&vagas=1%2C2%2C3%2C4&precoTotal=true&precoMaximo=4500&areaMinima=70": 0,
   "https://www.vivareal.com.br/aluguel/sp/sao-paulo/zona-oeste/alto-da-lapa/apartamento_residencial/2-quartos/?onde=%2CS%C3%A3o+Paulo%2CS%C3%A3o+Paulo%2CZona+Oeste%2CAlto+da+Lapa%2C%2C%2Cneighborhood%2CBR%3ESao+Paulo%3ENULL%3ESao+Paulo%3EZona+Oeste%3EAlto+da+Lapa%2C-23.528989%2C-46.720086%2C&tipos=apartamento_residencial&quartos=2%2C3%2C4&vagas=1%2C2%2C3%2C4&precoTotal=true&precoMaximo=4500&areaMinima=70": 0,
   "https://www.vivareal.com.br/aluguel/sp/sao-paulo/zona-oeste/sumarezinho/apartamento_residencial/2-quartos/?onde=%2CS%C3%A3o+Paulo%2CS%C3%A3o+Paulo%2CZona+Oeste%2CSumarezinho%2C%2C%2Cneighborhood%2CBR%3ESao+Paulo%3ENULL%3ESao+Paulo%3EZona+Oeste%3ESumarezinho%2C-23.548709%2C-46.692871%2C&tipos=apartamento_residencial&quartos=2%2C3%2C4&vagas=1%2C2%2C3%2C4&precoTotal=true&precoMaximo=4500&areaMinima=70": 0,
@@ -364,17 +365,17 @@
  "avisados": [],
  "versao": 3,
  "ultimo_ok_site": {
-  "vivareal.com.br": 1796712822.7043633,
-  "ramamartins.com.br": 1796712822.7043633,
-  "selecaoimoveis.com.br": 1796712822.7043633,
-  "imperiorealimoveis.com.br": 1796712822.7043633,
-  "imobiliariaidealimoveis.com.br": 1796712822.7043633,
-  "shprime.com.br": 1796712822.7043633,
-  "samuelcarvalho.com.br": 1796712822.7043633,
-  "imper.com.br": 1796712822.7043633,
-  "leardi.com.br": 1796712822.7043633,
-  "shoppinghouseimoveis.com.br": 1796712822.7043633,
-  "quintoandar.com.br": 1796712822.7043633
+  "vivareal.com.br": 1796717975.5634394,
+  "ramamartins.com.br": 1796717975.5634394,
+  "selecaoimoveis.com.br": 1796717975.5634394,
+  "imperiorealimoveis.com.br": 1796717975.5634394,
+  "imobiliariaidealimoveis.com.br": 1796717975.5634394,
+  "shprime.com.br": 1796717975.5634394,
+  "samuelcarvalho.com.br": 1796717975.5634394,
+  "imper.com.br": 1796717975.5634394,
+  "leardi.com.br": 1796717975.5634394,
+  "shoppinghouseimoveis.com.br": 1796717975.5634394,
+  "quintoandar.com.br": 1796717975.5634394
  },
  "sites_avisados": [
   "arcoverdeadm.com.br",

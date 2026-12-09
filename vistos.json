@@ -234,7 +234,8 @@
   "https://vivareal.com.br/imovel/apartamento-2-quartos-pinheiros-zona-oeste-sao-paulo-90m2-aluguel-RS3700-id-2924510586",
   "https://quintoandar.com.br/imovel/893132566/alugar/apartamento-2-quartos-barra-funda-sao-paulo",
   "https://samuelcarvalho.com.br/imovel/apartamento-03-dormitorios-01-suite-01-vaga-100-m2-uteis-lazer-proximo-av-sumare-metro/16453",
-  "https://quintoandar.com.br/imovel/894669352/alugar/apartamento-2-quartos-pinheiros-sao-paulo"
+  "https://quintoandar.com.br/imovel/894669352/alugar/apartamento-2-quartos-pinheiros-sao-paulo",
+  "https://shprime.com.br/imovel/1198531"
  ],
  "buscas_iniciadas": [
   "https://www.vivareal.com.br/aluguel/sp/sao-paulo/zona-oeste/vila-madalena/apartamento_residencial/2-quartos/?onde=%2CS%C3%A3o+Paulo%2CS%C3%A3o+Paulo%2CZona+Oeste%2CVila+Madalena%2C%2C%2Cneighborhood%2CBR%3ESao+Paulo%3ENULL%3ESao+Paulo%3EZona+Oeste%3EVila+Madalena%2C-23.563579%2C-46.691607%2C&tipos=apartamento_residencial&quartos=2%2C3%2C4&vagas=1%2C2%2C3%2C4&precoTotal=true&precoMaximo=4500&areaMinima=70",
@@ -300,7 +301,7 @@
   "https://www.vivareal.com.br/aluguel/sp/sao-paulo/zona-oeste/pompeia/apartamento_residencial/2-quartos/?onde=%2CS%C3%A3o+Paulo%2CS%C3%A3o+Paulo%2CZona+Oeste%2CPomp%C3%A9ia%2C%2C%2Cneighborhood%2CBR%3ESao+Paulo%3ENULL%3ESao+Paulo%3EZona+Oeste%3EPOMPEIA%2C-23.532291%2C-46.685022%2C&tipos=apartamento_residencial&quartos=2%2C3%2C4&vagas=1%2C2%2C3%2C4&precoTotal=true&precoMaximo=4500&areaMinima=70": 0,
   "https://www.vivareal.com.br/aluguel/sp/sao-paulo/zona-oeste/perdizes/apartamento_residencial/2-quartos/?onde=%2CS%C3%A3o+Paulo%2CS%C3%A3o+Paulo%2CZona+Oeste%2CPerdizes%2C%2C%2Cneighborhood%2CBR%3ESao+Paulo%3ENULL%3ESao+Paulo%3EZona+Oeste%3EPerdizes%2C-23.537335%2C-46.671543%2C&tipos=apartamento_residencial&quartos=2%2C3%2C4&vagas=1%2C2%2C3%2C4&precoTotal=true&precoMaximo=4500&areaMinima=70": 0,
   "https://www.zimoveis.com.br/buscar-imoveis?locacao=1&bairros=alto-da-lapa+alto-de-pinheiros+perdizes+pinheiros+pompeia+vila-madalena+vila-romana+sumare+vila-ipojuca&tipos=apartamento.padrao+casa.casa-de-vila+casa.condominio-fechado&pacoteMax=4%20500&areaMinima=70&quartos=2&vagas=1": 29,
-  "https://ramamartins.com.br/alugar/sp/sao-paulo/sumarezinho_pinheiros_vila-romana/apartamento/dormitorios-2/vagas-1/valor-max_4500/area-70_1000/ordem-valor/resultado-crescente/quantidade-48/": 1,
+  "https://ramamartins.com.br/alugar/sp/sao-paulo/sumarezinho_pinheiros_vila-romana/apartamento/dormitorios-2/vagas-1/valor-max_4500/area-70_1000/ordem-valor/resultado-crescente/quantidade-48/": 2,
   "https://www.imovelweb.com.br/apartamentos-aluguel-vila-romana-sao-paulo-vila-ipojuca-alto-da-lapa-pompeia-sao-paulo-perdizes-sao-paulo-vila-madalena-sao-paulo-sumare-sao-paulo-sumarezinho-jardim-das-bandeiras-2-quartos-mais-de-1-vaga-mais-70-m2-menos-4500-reales-ordem-publicado-maior.html": 29,
   "https://www.selecaoimoveis.com.br/imoveis/para-alugar/apartamento/sao-paulo/alto-da-lapa+perdizes+pompeia+sumarezinho+sumare+vila-ipojuca+vila-madalena+vila-pompeia+vila-romana?quartos=2+&vagas=1+&area=70+&preco-de-locacao=0~3500": 0,
   "https://www.imperiorealimoveis.com.br/imoveis/para-alugar/apartamento/sao-paulo/alto-da-lapa+perdizes+pompeia+vila-ipojuca+vila-madalena+vila-romana?quartos=2+&vagas=1+&area=70~150&preco-de-locacao=2000~3500": 0,
@@ -308,7 +309,7 @@
   "https://shprime.com.br/imoveis?bairro=VILA+ROMANA&bairro=VILA+IPOJUCA&bairro=Alto+da+Lapa&bairro=Sumarezinho&bairro=SUMAR%C3%89&bairro=Vila+Madalena&bairro=Jardim+das+Bandeiras&bairro=VILA+POMP%C3%89IA&bairro=POMPEIA&bairro=PERDIZES&finalidade=Locacao&categoria=Apartamento&categoria=Casa+em+Condom%C3%ADnio&areaMin=70&valorMax=3500&dormitoriosMin=2&vagasMin=1&page=1&size=24&order=DataAtualizacao+desc": 0,
   "https://www.samuelcarvalho.com.br/aluguel/apartamento--apartamento/sao-paulo/alta-da-lapa--alto-da-lapa--alto-de-pinheiros--perdizes--sumare--sumarezinho--vila-madalena--vila-pompeia--vila-romana/0-quartos/0-suite-ou-mais/0-vaga/0-banheiro-ou-mais/todos-os-condominios?valorminimo=0&valormaximo=3.500,00&pagina=1": 0,
   "https://www.gki.com.br/apartamentos/locacao/sp/sao-paulo/alto-da-lapa+city-lapa+perdizes+pompeia+sumare+vila-madalena+vila-romana?max_value=3500&min_area=50&min_bedroom=2&min_garage=1": 29,
-  "https://www.imper.com.br/apartamentos/locacao/SP/sao-paulo/alto-da-lapa+perdizes+sumare+sumarezinho+vila-pompeia+vila-madalena+vila-romana?valormaximo=4000&dormitoriosminimo=2&vagasminimo=1&areatotalminimo=50": 0,
+  "https://www.imper.com.br/apartamentos/locacao/SP/sao-paulo/alto-da-lapa+perdizes+sumare+sumarezinho+vila-pompeia+vila-madalena+vila-romana?valormaximo=4000&dormitoriosminimo=2&vagasminimo=1&areatotalminimo=50": 1,
   "https://www.jaime.com.br/apartamentos/locacao/sp/sao-paulo/alto-da-lapa+alto-de-pinheiros+city-lapa+jardim-das-bandeiras+perdizes+pompeia+sumare+vila-madalena/": 29,
   "https://www.arcoverdeadm.com.br/imoveis/para-alugar/apartamento/sao-paulo/alto-da-lapa+perdizes+pinheiros+pompeia+sumarezinho+sumare+vila-ipojuca+vila-madalena+vila-pompeia+vila-romana?quartos=2+&vagas=1+&area=70+&preco-de-locacao=0~3500": 29,
   "https://www.leardi.com.br/locacao/sp/sao-paulo/vila-romana/apartamento": 0,
@@ -370,17 +371,17 @@
  "avisados": [],
  "versao": 3,
  "ultimo_ok_site": {
-  "vivareal.com.br": 1796838891.9259639,
+  "vivareal.com.br": 1796842478.3667128,
   "ramamartins.com.br": 1796833049.8877964,
-  "selecaoimoveis.com.br": 1796838891.9259639,
-  "imperiorealimoveis.com.br": 1796838891.9259639,
-  "imobiliariaidealimoveis.com.br": 1796838891.9259639,
-  "shprime.com.br": 1796838891.9259639,
-  "samuelcarvalho.com.br": 1796838891.9259639,
+  "selecaoimoveis.com.br": 1796842478.3667128,
+  "imperiorealimoveis.com.br": 1796842478.3667128,
+  "imobiliariaidealimoveis.com.br": 1796842478.3667128,
+  "shprime.com.br": 1796842478.3667128,
+  "samuelcarvalho.com.br": 1796842478.3667128,
   "imper.com.br": 1796838891.9259639,
-  "leardi.com.br": 1796838891.9259639,
-  "shoppinghouseimoveis.com.br": 1796838891.9259639,
-  "quintoandar.com.br": 1796838891.9259639
+  "leardi.com.br": 1796842478.3667128,
+  "shoppinghouseimoveis.com.br": 1796842478.3667128,
+  "quintoandar.com.br": 1796842478.3667128
  },
  "sites_avisados": [
   "arcoverdeadm.com.br",
